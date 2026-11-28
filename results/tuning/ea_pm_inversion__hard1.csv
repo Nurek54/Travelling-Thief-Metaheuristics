@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+0.0;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;395990.56;386679.75;393018.81;3081.28;10000;188.30
+0.02;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.02 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;402175.67;391159.65;398148.85;3468.66;10000;231.90
+0.05;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.05 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;406155.23;396992.97;401095.29;3220.15;10000;273.96
+0.1;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;408170.04;397386.92;404718.11;3321.35;10000;318.46
+0.2;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.2 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;408325.08;400724.44;405525.18;2401.99;10000;385.40
+0.3;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.3 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;411872.12;402637.22;407834.22;2686.08;10000;421.38
+0.5;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.5 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;413778.41;408782.00;411144.48;1697.70;10000;473.37
+0.7;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.7 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;412074.55;405468.04;407523.23;1811.75;10000;487.57
+1.0;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;408810.86;402869.41;405513.87;2361.24;10000;496.51

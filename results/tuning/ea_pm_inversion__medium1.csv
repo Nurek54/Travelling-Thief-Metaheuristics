@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+0.0;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;-40738.43;-95742.04;-63736.82;15293.97;10000;93.83
+0.02;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.02 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;33697.11;-19289.51;16763.72;15513.92;10000;135.59
+0.05;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.05 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;57880.85;24842.80;39451.33;10594.55;10000;162.43
+0.1;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;63465.13;30712.26;45543.67;7943.56;10000;176.81
+0.2;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.2 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;62726.15;36788.53;52108.31;8070.39;10000;203.65
+0.3;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.3 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;74338.63;43893.44;58982.56;8574.56;10000;216.86
+0.5;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.5 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66201.57;39121.73;57403.41;7868.36;10000;237.32
+0.7;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.7 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;53951.97;36267.27;46720.76;5879.37;10000;242.59
+1.0;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;35427.33;9077.65;20391.11;7911.61;10000;245.06

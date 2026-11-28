@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+0.0;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;-16492.46;-76558.53;-38803.70;15108.10;10000;55.98
+0.02;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.02 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;38469.43;2582.05;26161.11;10224.83;10000;77.58
+0.05;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.05 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;48932.13;32225.66;39325.75;5706.89;10000;86.20
+0.1;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;55934.05;40976.72;48104.26;3815.24;10000;97.53
+0.2;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.2 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;65150.44;47366.03;53656.42;5671.88;10000;114.86
+0.3;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.3 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;60954.04;49755.55;54730.96;3270.47;10000;127.69
+0.5;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.5 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;62329.97;50287.90;56539.30;3500.94;10000;143.03
+0.7;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.7 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;53098.23;40096.31;47035.95;4995.39;10000;152.51
+1.0;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;34738.18;18130.83;28828.99;5568.87;10000;153.78

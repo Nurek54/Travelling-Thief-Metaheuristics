@@ -1,0 +1,9 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+bazowa;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=auto(accept=0.5) cooling=0.999 move=inversion start=greedy packing=simple;10;66925.21;63917.22;65074.30;856.86;10000;64.64
+T0=10;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=10 cooling=0.999 move=inversion start=greedy packing=simple;10;67416.22;62145.22;65219.00;1580.11;10000;65.00
+T0=10 a=0.995;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=10 cooling=0.995 move=inversion start=greedy packing=simple;10;67416.22;63074.51;65247.42;1488.45;10000;65.07
+T0=10 a=0.998;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=10 cooling=0.998 move=inversion start=greedy packing=simple;10;67416.22;62145.22;65332.33;1544.19;10000;64.92
+T0=1 a=0.998;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=1 cooling=0.998 move=inversion start=greedy packing=simple;10;67416.22;63074.51;65247.42;1488.45;10000;64.72
+T0=10 a=0.998 swap;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=10 cooling=0.998 move=swap start=greedy packing=simple;10;66182.27;60394.78;61876.59;1671.83;10000;60.78
+auto p0=0.05;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=auto(accept=0.05) cooling=0.999 move=inversion start=greedy packing=simple;10;66916.34;63373.32;64781.22;1190.40;10000;64.29
+auto p0=0.05 a=0.995;sa;easy/berlin52_n255_uncorr-similar-weights_05.ttp;maxEval=10000 T0=auto(accept=0.05) cooling=0.995 move=inversion start=greedy packing=simple;10;66290.25;62484.37;64713.57;1135.71;10000;64.76

@@ -1,0 +1,3 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+ox;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;63465.13;30712.26;45543.67;7943.56;10000;177.54
+pmx;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=PMX mut=inversion greedyInit=0 packing=simple;10;48592.25;27027.36;35771.97;6138.89;10000;165.42

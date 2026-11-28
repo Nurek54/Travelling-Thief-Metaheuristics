@@ -1,0 +1,3 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+tournament;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;408170.04;397386.92;404718.11;3321.35;10000;318.54
+roulette;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=roulette elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;401201.53;395396.09;398070.18;1864.17;10000;509.29

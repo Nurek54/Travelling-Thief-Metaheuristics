@@ -1,0 +1,8 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+0;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=0 cross=OX mut=inversion greedyInit=0 packing=simple;10;63760.09;57757.70;61300.56;1683.86;10000;39.27
+1;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;63390.65;59459.97;61381.53;1285.63;10000;38.72
+2;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=2 cross=OX mut=inversion greedyInit=0 packing=simple;10;61897.68;58256.65;60196.46;1145.84;10000;38.74
+5;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=5 cross=OX mut=inversion greedyInit=0 packing=simple;10;62251.73;55559.44;59729.22;1859.92;10000;38.26
+10;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=10 cross=OX mut=inversion greedyInit=0 packing=simple;10;63025.46;58236.13;61079.92;1293.72;10000;39.49
+20;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=20 cross=OX mut=inversion greedyInit=0 packing=simple;10;62692.52;58249.20;60541.78;1342.52;10000;37.94
+50;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=10000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=50 cross=OX mut=inversion greedyInit=0 packing=simple;10;62718.44;58138.87;60859.93;1157.66;10000;37.70

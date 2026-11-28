@@ -36,7 +36,7 @@ RUNS = 10
 # baza: parametry z tresci (Config.h), zmieniamy jeden parametr naraz
 # zakresy szersze, zeby bylo widac, od kiedy parametr pogarsza wynik
 
-# baza do 2 etapu, uzupelnic po etapie 1 (najlepsze wartosci z etapu 1)
+# baza do 2 etapu: najwiekszy efekt z etapu 1 (start zachlanny)
 EA_TUNED = {"greedy-init": 1.0}
 SA_TUNED = {"greedy-start": 1}
 
@@ -61,12 +61,29 @@ EXPERIMENTS = {
     "sa_greedy_start": ("sa", "greedy-start", [0, 1], {}),
     # t0 = 0 to auto, przy starcie zachlannym
     "sa_t0":           ("sa", "t0", [0, 0.1, 1, 10, 100, 1000, 10000], SA_TUNED),
-    # etap 2: kolejne zmiany dodawane po kolei, uzupelnic po etapie 1
+    # etap 2: najlepsze ustawienia z etapu 1 laczone po kolei
+    # baza: parametry z tresci + 100% tras zachlannych (EA) albo start zachlanny (SA)
     "ea_kombinacje":   ("ea", "konfiguracja", [
         {"label": "bazowa"},
+        {"label": "+Pm=0.5", "pm": 0.5},
+        {"label": "+Pm=0.5 Px=1", "pm": 0.5, "px": 1.0},
+        {"label": "+Pm=0.5 Px=0", "pm": 0.5, "px": 0.0},
+        {"label": "+Pm=0.5 Px=0 pop=50", "pm": 0.5, "px": 0.0, "pop": 50},
+        {"label": "+Pm=0.5 Px=0 pop=50 Tour=10", "pm": 0.5, "px": 0.0, "pop": 50, "tour": 10},
+        {"label": "+Pm=0.5 Px=0 pop=50 Tour=10 elite=5", "pm": 0.5, "px": 0.0, "pop": 50, "tour": 10, "elite": 5},
+        {"label": "+Pm=0.5 Px=1 pop=50 Tour=10 elite=5", "pm": 0.5, "px": 1.0, "pop": 50, "tour": 10, "elite": 5},
+        {"label": "+Pm=0.5 Px=1 Tour=10 elite=5", "pm": 0.5, "px": 1.0, "tour": 10, "elite": 5},
+        {"label": "+Pm=1 Px=0 pop=50 Tour=10", "pm": 1.0, "px": 0.0, "pop": 50, "tour": 10},
     ], EA_TUNED),
     "sa_kombinacje":   ("sa", "konfiguracja", [
         {"label": "bazowa"},
+        {"label": "T0=10", "t0": 10},
+        {"label": "T0=10 a=0.995", "t0": 10, "cooling": 0.995},
+        {"label": "T0=10 a=0.998", "t0": 10, "cooling": 0.998},
+        {"label": "T0=1 a=0.998", "t0": 1, "cooling": 0.998},
+        {"label": "T0=10 a=0.998 swap", "t0": 10, "cooling": 0.998, "move": "swap"},
+        {"label": "auto p0=0.05", "accept": 0.05},
+        {"label": "auto p0=0.05 a=0.995", "accept": 0.05, "cooling": 0.995},
     ], SA_TUNED),
 }
 

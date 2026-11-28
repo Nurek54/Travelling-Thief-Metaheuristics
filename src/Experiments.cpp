@@ -120,15 +120,14 @@ int runFullComparison() {
     eaStart.maxEvaluations = budget;
     saStart.maxEvaluations = budget;
 
+    // po strojeniu (etap 2): parametry z tresci + start zachlanny i Pm = 0.5
     EAConfig eaTuned;
     eaTuned.maxEvaluations = budget;
     eaTuned.greedyInit = 1.0;
     eaTuned.mutation = MutationType::Inversion;
     eaTuned.pm = 0.5;
-    eaTuned.px = 1.0;
-    eaTuned.elitism = 5;
-    eaTuned.tourSize = 10;
 
+    // po strojeniu (etap 2): start zachlanny i T0 = 10
     SAConfig saTuned;
     saTuned.maxEvaluations = budget;
     saTuned.startTemperature = 10.0;

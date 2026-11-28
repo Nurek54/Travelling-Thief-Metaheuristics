@@ -1,0 +1,2 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+greedy;greedy;extra/kroA100_n495_uncorr-similar-weights_05.ttp;nearest neighbour z kazdego miasta packing=simple;1;99740.57;61744.91;82681.11;9039.46;100;3.19
