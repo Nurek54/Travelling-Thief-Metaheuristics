@@ -5,3 +5,5 @@ __pycache__/
 results_stare_a280/
 docs/raport/
 results/_*
+build/
+_to_delete/

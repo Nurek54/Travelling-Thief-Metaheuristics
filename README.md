@@ -1,4 +1,4 @@
-# travelling-thief-metaheuristics
+# Travelling_Thief_Metaheuristics
 
 Metaheurystyki (losowa, zachłanna, EA, SA/TS) dla Travelling Thief Problem (TTP1).
 C++ (algorytmy) + Python (wykresy, tabele).
@@ -22,7 +22,7 @@ C++ (algorytmy) + Python (wykresy, tabele).
 - [x] Przygotowanie sprawozdania: tabelki, wykresy, wnioski
 
 ## Uruchomienie
-1. Zbuduj i uruchom program C++ (najlepiej w profilu **Release**, ok. 1 min). Porównuje losowy, zachłanny, EA i SA (parametry z treści i dostrojone, budżet 10 000 ocen) na 7 instancjach. Zapisuje:
+1. Zbuduj i uruchom program C++ (najlepiej w profilu **Release**, ok. 1 min). Porównuje losowy, zachłanny, EA i SA (parametry z treści i dostrojone) na 7 instancjach. Losowy, EA i SA mają ten sam limit: dokładnie 10 000 ocen funkcji celu (FFE), liczonych licznikiem w funkcji oceny. Zapisuje:
    - `results/wyniki.csv`: best/worst/avg/std dla każdej metody i instancji,
    - `results/history/<instancja>_runXX.csv`: przebieg EA (`generation;best;avg;worst`),
    - `results/history_sa/<instancja>_runXX.csv`: przebieg SA (`iteration;best;current;temperature`).
@@ -36,19 +36,20 @@ C++ (algorytmy) + Python (wykresy, tabele).
 ### Pojedynczy eksperyment i strojenie
 Program uruchomiony z argumentami liczy jedną metodę na jednej instancji i **dopisuje** wynik do CSV w `results/`:
 ```
-travelling_thief_metaheuristics.exe --method ea --instance extra/kroA100_n495_uncorr-similar-weights_05.ttp --gen 500 --mut swap --pm 0.005 --greedy-init 0.5 --runs 10 --out tuning/moje.csv
-travelling_thief_metaheuristics.exe --help
+Travelling_Thief_Metaheuristics.exe --method ea --instance extra/kroA100_n495_uncorr-similar-weights_05.ttp --pm 0.5 --greedy-init 1 --runs 10 --out tuning/moje.csv
+Travelling_Thief_Metaheuristics.exe --help
 ```
-Seria eksperymentów (jeden parametr naraz, 10 uruchomień na wartość, CSV + wykres w `results/tuning/`):
+Seria eksperymentów (jeden parametr naraz, 10 uruchomień na wartość, każde na limicie 10 000 ocen, CSV + wykres w `results/tuning/`):
 ```
 python scripts/run_experiments.py            # lista eksperymentów
 python scripts/run_experiments.py ea_pm_swap # jeden
-python scripts/run_experiments.py all        # wszystkie (ok. 7 min w Release)
-python scripts/run_experiments.py ea_tour --on easy1 medium1 hard1   # na wybranych instancjach
+python scripts/run_experiments.py ea_tour --on easy1 medium1 hard1 extra   # na wybranych instancjach
+python scripts/run_experiments_parallel.py --wszystko   # caly etap 1 rownolegle
 ```
 
 ## Założenia
 - W mieście startowym złodziej nie zbiera przedmiotów (tylko z niego wyrusza).
+- Budżet każdej metaheurystyki to limit ocen funkcji celu (`--max-evals`, domyślnie 10 000). EA sprawdza go przed każdą oceną, SA wlicza też oceny na automatyczne T0.
 - `RENTING RATIO` jest wczytywany, ale pomijany w funkcji oceny (zgodnie z treścią).
 - Plan przedmiotów dla trasy wyznacza heurystyka zachłanna: `zysk / (waga × droga_do_końca)`.
 

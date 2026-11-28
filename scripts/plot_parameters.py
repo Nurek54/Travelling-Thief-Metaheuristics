@@ -29,27 +29,24 @@ INSTANCES = {
 }
 
 TITLES = {
-    "ea_gen": ("EA: liczba pokoleń", "gen"),
-    "ea_pop": ("EA: rozmiar populacji", "pop_size"),
+    "ea_pop": ("EA: rozmiar populacji przy limicie 10 000 ocen", "pop_size"),
     "ea_pm_inversion": ("EA: prawdopodobieństwo mutacji (inwersja, na osobnika)", "Pm"),
     "ea_pm_swap": ("EA: prawdopodobieństwo mutacji (swap, na gen)", "Pm"),
     "ea_px": ("EA: prawdopodobieństwo krzyżowania", "Px"),
     "ea_tour": ("EA: rozmiar turnieju", "Tour"),
     "ea_elite": ("EA: elitaryzm", "liczba elitarnych osobników"),
-    "ea_elite_tuned": ("EA dostrojony: elitaryzm", "liczba elitarnych osobników"),
     "ea_sel": ("EA: metoda selekcji", "selekcja"),
     "ea_cross": ("EA: operator krzyżowania", "krzyżowanie"),
     "ea_greedy_init": ("EA: udział tras zachłannych w populacji startowej", "greedyInit"),
-    "ea_budget": ("EA: populacja × pokolenia przy stałym budżecie", "pop_size × gen"),
     "ea_packing": ("EA: pakowanie przedmiotów", "pakowanie"),
     "greedy_packing": ("Zachłanny: pakowanie przedmiotów", "pakowanie"),
-    "sa_iter": ("SA: liczba iteracji", "iteracje"),
+    "sa_accept": ("SA: prawdopodobieństwo akceptacji p0 dla automatycznego T0", "p0"),
     "sa_cooling": ("SA: współczynnik chłodzenia", "α"),
-    "sa_move": ("SA: ruch do sąsiada", "ruch"),
+    "sa_move": ("SA: operator sąsiedztwa", "operator"),
     "sa_greedy_start": ("SA: rozwiązanie startowe", "start (0 = losowy, 1 = zachłanny)"),
-    "sa_t0": ("SA dostrojony: temperatura początkowa", "T0 (0 = automatyczna)"),
+    "sa_t0": ("SA (start zachłanny): temperatura początkowa", "T0 (0 = automatyczna)"),
     "ea_kombinacje": ("EA: drugi etap strojenia (zmiany dodawane po kolei)", "konfiguracja"),
-    "sa_kombinacje": ("SA: drugi etap strojenia (start zachłanny)", "konfiguracja"),
+    "sa_kombinacje": ("SA: drugi etap strojenia (zmiany dodawane po kolei)", "konfiguracja"),
 }
 
 # kolor i znacznik dla instancji
@@ -129,7 +126,7 @@ def is_numeric(labels):
 
 
 def is_ordered(name, labels):
-    return is_numeric(labels) or name == "ea_budget"
+    return is_numeric(labels)
 
 
 def thousands(value, _=None):

@@ -117,8 +117,10 @@ int runFullComparison() {
     EAConfig eaStart;
     SAConfig saStart;
 
+    eaStart.maxEvaluations = budget;
+    saStart.maxEvaluations = budget;
+
     EAConfig eaTuned;
-    eaTuned.generations = 1000;
     eaTuned.maxEvaluations = budget;
     eaTuned.greedyInit = 1.0;
     eaTuned.mutation = MutationType::Inversion;
@@ -128,7 +130,7 @@ int runFullComparison() {
     eaTuned.tourSize = 10;
 
     SAConfig saTuned;
-    saTuned.iterations = budget - 1;
+    saTuned.maxEvaluations = budget;
     saTuned.startTemperature = 10.0;
     saTuned.move = MutationType::Inversion;
     saTuned.greedyStart = true;

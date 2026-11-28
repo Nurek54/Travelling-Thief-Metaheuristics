@@ -19,12 +19,12 @@ enum class MutationType {
 
 struct EAConfig {
     int popSize = 100;
-    int generations = 100;
+    int generations = 0;          // 0 = bez limitu pokolen, konczy limit ocen
     double px = 0.7;
     double pm = 0.1;
     int tourSize = 5;
     int elitism = 1;
-    int maxEvaluations = 0;
+    int maxEvaluations = 10000;   // limit ocen funkcji celu (FFE), 0 = brak
     double greedyInit = 0.0;
 
     SelectionType selection = SelectionType::Tournament;
@@ -33,7 +33,8 @@ struct EAConfig {
 };
 
 struct SAConfig {
-    int iterations = 10000;
+    int iterations = 0;           // 0 = bez limitu iteracji, konczy limit ocen
+    int maxEvaluations = 10000;   // limit ocen funkcji celu (FFE) razem z ocenami na auto T0
     double startTemperature = 0.0;
     double startAcceptance = 0.5;
     double coolingRate = 0.999;

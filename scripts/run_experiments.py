@@ -2,7 +2,7 @@
 
 python scripts/run_experiments.py                           lista eksperymentow
 python scripts/run_experiments.py ea_pm_swap                jeden na extra
-python scripts/run_experiments.py ea_gen sa_iter            kilka
+python scripts/run_experiments.py ea_pop sa_cooling         kilka
 python scripts/run_experiments.py all                       wszystkie
 python scripts/run_experiments.py ea_tour --on easy1 hard1  na wybranych instancjach
 python scripts/run_experiments.py ea_tour --on all          na wszystkich 7
@@ -32,62 +32,47 @@ INSTANCES = {
 DEFAULT_INSTANCE = "extra"
 RUNS = 10
 
-# baza po 1 etapie strojenia (koncowe konfiguracje sa w Experiments.cpp)
-EA_TUNED = {"gen": 1000, "max-evals": 10000, "greedy-init": 0.5, "mut": "swap", "pm": 0.002}
-SA_TUNED = {"iter": 9999, "move": "swap", "greedy-start": 1}
+# wszystkie badania na tym samym limicie 10 000 ocen funkcji celu (domyslny --max-evals)
+# baza: parametry z tresci (Config.h), zmieniamy jeden parametr naraz
+# zakresy szersze, zeby bylo widac, od kiedy parametr pogarsza wynik
+
+# baza do 2 etapu, uzupelnic po etapie 1 (najlepsze wartosci z etapu 1)
+EA_TUNED = {"greedy-init": 1.0}
+SA_TUNED = {"greedy-start": 1}
 
 # nazwa: (metoda, parametr, wartosci, stale parametry)
 EXPERIMENTS = {
-    "ea_gen":          ("ea", "gen", [50, 100, 200, 500, 1000], {}),
-    "ea_pop":          ("ea", "pop", [20, 50, 100, 200, 500], {}),
-    "ea_pm_inversion": ("ea", "pm", [0.0, 0.05, 0.1, 0.2, 0.5, 1.0], {"mut": "inversion"}),
-    "ea_pm_swap":      ("ea", "pm", [0.0, 0.001, 0.005, 0.01, 0.05], {"mut": "swap"}),
-    "ea_px":           ("ea", "px", [0.0, 0.3, 0.5, 0.7, 0.9, 1.0], {}),
-    "ea_tour":         ("ea", "tour", [1, 2, 5, 10, 20, 50, 100], {}),
-    "ea_elite":        ("ea", "elite", [0, 1, 2, 5, 10], {}),
+    # etap 1: EA
+    "ea_pop":          ("ea", "pop", [10, 20, 50, 100, 200, 500, 1000], {}),
+    "ea_px":           ("ea", "px", [0.0, 0.2, 0.4, 0.6, 0.7, 0.8, 0.9, 1.0], {}),
+    "ea_pm_inversion": ("ea", "pm", [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0], {"mut": "inversion"}),
+    "ea_pm_swap":      ("ea", "pm", [0.0, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05], {"mut": "swap"}),
+    "ea_tour":         ("ea", "tour", [1, 2, 3, 5, 10, 20, 50, 100], {}),
+    "ea_elite":        ("ea", "elite", [0, 1, 2, 5, 10, 20, 50], {}),
+    "ea_greedy_init":  ("ea", "greedy-init", [0.0, 0.05, 0.1, 0.25, 0.5, 0.75, 1.0], {}),
     "ea_sel":          ("ea", "sel", ["tournament", "roulette"], {}),
     "ea_cross":        ("ea", "cross", ["ox", "pmx"], {}),
-    "ea_greedy_init":  ("ea", "greedy-init", [0.0, 0.1, 0.5, 1.0], {}),
-    # pop x gen = 10000
-    "ea_budget":       ("ea", "pop x gen", [{"pop": 20, "gen": 500}, {"pop": 50, "gen": 200},
-                                            {"pop": 100, "gen": 100}, {"pop": 200, "gen": 50},
-                                            {"pop": 500, "gen": 20}], {}),
+    "ea_packing":      ("ea", "packing", ["simple", "smart"], {}),
     "greedy_packing":  ("greedy", "packing", ["simple", "smart"], {}),
-    "ea_packing":      ("ea", "packing", ["simple", "smart"], EA_TUNED),
-    "ea_elite_tuned":  ("ea", "elite", [0, 1, 2, 5], EA_TUNED),
-    "sa_iter":         ("sa", "iter", [1000, 5000, 10000, 50000, 100000], {}),
-    "sa_cooling":      ("sa", "cooling", [0.99, 0.995, 0.999, 0.9995, 0.9999], {}),
+    # etap 1: SA
+    "sa_cooling":      ("sa", "cooling", [0.99, 0.995, 0.998, 0.999, 0.9993, 0.9995, 0.9998, 0.9999], {}),
+    "sa_accept":       ("sa", "accept", [0.05, 0.1, 0.3, 0.5, 0.7, 0.9], {}),
     "sa_move":         ("sa", "move", ["swap", "inversion"], {}),
     "sa_greedy_start": ("sa", "greedy-start", [0, 1], {}),
-    # t0 = 0 to auto
-    "sa_t0":           ("sa", "t0", [0, 1, 10, 100, 1000], SA_TUNED),
-    # 2 etap strojenia
+    # t0 = 0 to auto, przy starcie zachlannym
+    "sa_t0":           ("sa", "t0", [0, 0.1, 1, 10, 100, 1000, 10000], SA_TUNED),
+    # etap 2: kolejne zmiany dodawane po kolei, uzupelnic po etapie 1
     "ea_kombinacje":   ("ea", "konfiguracja", [
         {"label": "bazowa"},
-        {"label": "Pm=0.005", "pm": 0.005},
-        {"label": "+Px=1", "pm": 0.005, "px": 1.0},
-        {"label": "+greedy=1", "pm": 0.005, "px": 1.0, "greedy-init": 1.0},
-        {"label": "+elite=5", "pm": 0.005, "px": 1.0, "greedy-init": 1.0, "elite": 5},
-        {"label": "+Tour=10", "pm": 0.005, "px": 1.0, "greedy-init": 1.0, "elite": 5, "tour": 10},
-        {"label": "+pop=50", "pm": 0.005, "px": 1.0, "greedy-init": 1.0, "elite": 5, "tour": 10, "pop": 50},
-        {"label": "+Tour=10, inw. Pm=0.2", "mut": "inversion", "pm": 0.2, "px": 1.0, "greedy-init": 1.0, "elite": 5, "tour": 10},
-        {"label": "+Tour=10, inw. Pm=0.5", "mut": "inversion", "pm": 0.5, "px": 1.0, "greedy-init": 1.0, "elite": 5, "tour": 10},
-        {"label": "+Tour=10, inw. Pm=1", "mut": "inversion", "pm": 1.0, "px": 1.0, "greedy-init": 1.0, "elite": 5, "tour": 10},
     ], EA_TUNED),
     "sa_kombinacje":   ("sa", "konfiguracja", [
-        {"label": "swap T0=10", "t0": 10},
-        {"label": "swap T0=100", "t0": 100},
-        {"label": "inw. T0=auto", "move": "inversion", "t0": 0},
-        {"label": "inw. T0=10", "move": "inversion", "t0": 10},
-        {"label": "inw. T0=100", "move": "inversion", "t0": 100},
-        {"label": "inw. T0=1000", "move": "inversion", "t0": 1000},
-        {"label": "inw. T0=100 a=0.995", "move": "inversion", "t0": 100, "cooling": 0.995},
+        {"label": "bazowa"},
     ], SA_TUNED),
 }
 
 
 def find_executable():
-    names = ["travelling_thief_metaheuristics.exe", "travelling_thief_metaheuristics"]
+    names = ["Travelling_Thief_Metaheuristics.exe", "Travelling_Thief_Metaheuristics"]
     folders = ["cmake-build-release", "cmake-build-debug"]
     for folder in folders:
         for name in names:

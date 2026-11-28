@@ -1,6 +1,7 @@
 #include "ttp/solvers/SimulatedAnnealing.h"
 
 #include <cmath>
+#include <stdexcept>
 
 #include "ttp/operators/Mutation.h"
 #include "ttp/solvers/Greedy.h"
@@ -52,6 +53,11 @@ static double estimateStartTemperature(const Individual& start, Evaluator& evalu
 SAResult runSimulatedAnnealing(const Problem& problem, const Distance& distance, Evaluator& evaluator,
                                const SAConfig& config, Rng& rng) {
     SAResult result;
+    long long evaluationsAtStart = evaluator.getCount();
+
+    if (config.iterations <= 0 && config.maxEvaluations <= 0) {
+        throw std::runtime_error("SA: podaj limit iteracji albo limit ocen");
+    }
 
     // start losowy albo zachlanny
     Individual current;
@@ -72,7 +78,11 @@ SAResult runSimulatedAnnealing(const Problem& problem, const Distance& distance,
     result.best = current;
     result.history.push_back({0, result.best.fitness, current.fitness, temperature});
 
-    for (int iteration = 1; iteration <= config.iterations; iteration++) {
+    for (int iteration = 1; config.iterations <= 0 || iteration <= config.iterations; iteration++) {
+        if (config.maxEvaluations > 0 && evaluator.getCount() - evaluationsAtStart >= config.maxEvaluations) {
+            break;
+        }
+
         // sasiad = kopia + jeden ruch
         Individual neighbour = current;
         makeNeighbour(neighbour, config.move, rng);

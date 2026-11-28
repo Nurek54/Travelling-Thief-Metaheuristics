@@ -19,8 +19,10 @@ std::string describeConfig(const EAConfig& config) {
     }
 
     std::ostringstream text;
-    text << "pop=" << config.popSize
-         << " gen=" << config.generations;
+    text << "pop=" << config.popSize;
+    if (config.generations > 0) {
+        text << " gen=" << config.generations;
+    }
     if (config.maxEvaluations > 0) {
         text << " maxEval=" << config.maxEvaluations;
     }
@@ -45,11 +47,16 @@ std::string describeConfig(const SAConfig& config) {
     }
 
     std::ostringstream text;
-    text << "iter=" << config.iterations;
+    if (config.iterations > 0) {
+        text << "iter=" << config.iterations << " ";
+    }
+    if (config.maxEvaluations > 0) {
+        text << "maxEval=" << config.maxEvaluations << " ";
+    }
     if (config.startTemperature > 0.0) {
-        text << " T0=" << config.startTemperature;
+        text << "T0=" << config.startTemperature;
     } else {
-        text << " T0=auto(accept=" << config.startAcceptance << ")";
+        text << "T0=auto(accept=" << config.startAcceptance << ")";
     }
     text << " cooling=" << config.coolingRate
          << " move=" << move;

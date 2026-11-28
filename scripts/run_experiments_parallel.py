@@ -1,9 +1,9 @@
 """to samo co run_experiments.py ale rownolegle
 czasy przy liczeniu rownoleglym sa niewiarygodne, czasy do sprawka z samego exe
 
-python scripts/run_experiments_parallel.py --wszystko            wszystkie badania do sprawka
+python scripts/run_experiments_parallel.py --wszystko            etap 1 do sprawka (4 instancje)
 python scripts/run_experiments_parallel.py all --on extra
-python scripts/run_experiments_parallel.py ea_tour sa_t0 --on easy1 hard1
+python scripts/run_experiments_parallel.py ea_kombinacje sa_kombinacje --on easy1 medium1 hard1 extra   etap 2
 python scripts/run_experiments_parallel.py --wszystko --jobs 8   ile procesow naraz
 """
 
@@ -19,11 +19,10 @@ from run_experiments import (EXPERIMENTS, INSTANCES, DEFAULT_INSTANCE, RUNS, TUN
 
 # wszystkie badania do sprawka
 FULL_PLAN = [
-    (list(EXPERIMENTS.keys()), ["extra"]),
-    (["ea_pm_swap", "ea_tour", "ea_px", "ea_budget", "ea_sel", "ea_greedy_init", "ea_elite_tuned"],
-     ["easy1", "medium1", "hard1"]),
-    (["sa_iter", "sa_cooling", "sa_move", "sa_greedy_start", "sa_t0"], ["easy1", "medium1", "hard1"]),
-    (["ea_kombinacje", "sa_kombinacje"], ["easy1", "medium1", "hard1"]),
+    (["ea_pop", "ea_px", "ea_pm_inversion", "ea_pm_swap", "ea_tour", "ea_elite", "ea_greedy_init",
+      "ea_sel", "ea_cross", "ea_packing",
+      "sa_cooling", "sa_accept", "sa_move", "sa_greedy_start", "sa_t0"],
+     ["easy1", "medium1", "hard1", "extra"]),
     (["greedy_packing"], list(INSTANCES.keys())),
 ]
 

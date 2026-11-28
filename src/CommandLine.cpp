@@ -23,7 +23,7 @@
 
 void printHelp() {
     std::cout <<
-        "Uzycie: travelling_thief_metaheuristics [--klucz wartosc] ...\n"
+        "Uzycie: Travelling_Thief_Metaheuristics [--klucz wartosc] ...\n"
         "Bez argumentow: pelne porownanie metod na 7 instancjach.\n\n"
         "Wspolne:\n"
         "  --method    random | greedy | ea | sa       (domyslnie ea)\n"
@@ -36,11 +36,14 @@ void printHelp() {
         "Losowy:\n"
         "  --count     liczba losowych osobnikow       (domyslnie 10000)\n"
         "EA:\n"
-        "  --pop --gen --px --pm --tour --elite --max-evals (limit ocen, 0 = brak)\n"
+        "  --pop --gen (0 = bez limitu pokolen) --px --pm --tour --elite\n"
+        "  --max-evals limit ocen funkcji celu (domyslnie 10000, 0 = brak)\n"
         "  --sel tournament|roulette   --cross ox|pmx   --mut swap|inversion\n"
         "  --greedy-init 0.0-1.0       (czesc populacji startowej z algorytmu zachlannego)\n"
         "SA:\n"
-        "  --iter --t0 (0 = auto) --accept (dla auto T0, np. 0.5) --cooling --move swap|inversion --greedy-start 0|1\n";
+        "  --max-evals limit ocen (domyslnie 10000, razem z ocenami na auto T0)\n"
+        "  --iter (0 = bez limitu iteracji) --t0 (0 = auto) --accept (dla auto T0, np. 0.5)\n"
+        "  --cooling --move swap|inversion --greedy-start 0|1\n";
 }
 
 std::string getText(const std::map<std::string, std::string>& args, const std::string& key, const std::string& defaultValue) {
@@ -179,6 +182,7 @@ int runSingleExperiment(int argc, char* argv[]) {
     } else if (method == "sa") {
         SAConfig config;
         config.iterations = getInt(args, "iter", config.iterations);
+        config.maxEvaluations = getInt(args, "max-evals", config.maxEvaluations);
         config.startTemperature = getDouble(args, "t0", config.startTemperature);
         config.startAcceptance = getDouble(args, "accept", config.startAcceptance);
         config.coolingRate = getDouble(args, "cooling", config.coolingRate);

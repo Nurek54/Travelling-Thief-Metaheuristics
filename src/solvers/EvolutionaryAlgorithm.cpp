@@ -1,6 +1,7 @@
 #include "ttp/solvers/EvolutionaryAlgorithm.h"
 
 #include <algorithm>
+#include <stdexcept>
 
 #include "ttp/operators/Crossover.h"
 #include "ttp/operators/Mutation.h"
@@ -54,12 +55,22 @@ static bool isBetter(const Individual& a, const Individual& b) {
     return a.fitness > b.fitness;
 }
 
+static bool budgetUsed(const Evaluator& evaluator, long long evaluationsAtStart, const EAConfig& config) {
+    return config.maxEvaluations > 0 && evaluator.getCount() - evaluationsAtStart >= config.maxEvaluations;
+}
+
 EAResult runEvolutionaryAlgorithm(const Problem& problem, const Distance& distance, Evaluator& evaluator,
                                   const EAConfig& config, Rng& rng) {
     EAResult result;
     long long evaluationsAtStart = evaluator.getCount();
 
-    // startowa populacja czesc zachlanna reszta losowa
+    if (config.generations <= 0 && config.maxEvaluations <= 0) {
+        throw std::runtime_error("EA: podaj limit pokolen albo limit ocen");
+    }
+    if (config.maxEvaluations > 0 && config.popSize > config.maxEvaluations) {
+        throw std::runtime_error("EA: populacja wieksza niz limit ocen");
+    }
+
     int greedyCount = static_cast<int>(config.greedyInit * config.popSize);
 
     std::vector<Individual> population;
@@ -80,10 +91,10 @@ EAResult runEvolutionaryAlgorithm(const Problem& problem, const Distance& distan
     }
     result.history.push_back(computeGenerationStats(population, 0));
 
-    for (int generation = 1; generation <= config.generations; generation++) {
+    bool stop = false;
+    for (int generation = 1; config.generations <= 0 || generation <= config.generations; generation++) {
         // koniec jak skonczy sie limit ocen
-        long long used = evaluator.getCount() - evaluationsAtStart;
-        if (config.maxEvaluations > 0 && used >= config.maxEvaluations) {
+        if (budgetUsed(evaluator, evaluationsAtStart, config)) {
             break;
         }
 
@@ -112,8 +123,11 @@ EAResult runEvolutionaryAlgorithm(const Problem& problem, const Distance& distan
 
             mutate(child, config, rng);
 
-            // oceniamy tylko jak sie zmienil
             if (!child.evaluated) {
+                if (budgetUsed(evaluator, evaluationsAtStart, config)) {
+                    stop = true;
+                    break;
+                }
                 evaluator.evaluate(child);
             }
 
@@ -122,6 +136,10 @@ EAResult runEvolutionaryAlgorithm(const Problem& problem, const Distance& distan
             }
 
             newPopulation.push_back(child);
+        }
+
+        if (stop) {
+            break;
         }
 
         population = newPopulation;
