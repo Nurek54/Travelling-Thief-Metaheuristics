@@ -7,3 +7,4 @@ docs/raport/
 results/_*
 build/
 _to_delete/
+*.tex
