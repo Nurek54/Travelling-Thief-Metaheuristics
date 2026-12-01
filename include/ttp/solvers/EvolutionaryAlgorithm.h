@@ -11,6 +11,7 @@
 
 struct GenerationStats {
     int generation = 0;
+    long long evaluations = 0; // ile ocen zuzyto do konca tego pokolenia
     double best = 0.0;
     double avg = 0.0;
     double worst = 0.0;

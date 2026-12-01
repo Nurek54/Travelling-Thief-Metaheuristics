@@ -24,12 +24,12 @@ C++ (algorytmy) + Python (wykresy, tabele).
 ## Uruchomienie
 1. Zbuduj i uruchom program C++ (najlepiej w profilu **Release**, ok. 1 min). Porównuje losowy, zachłanny, EA i SA (parametry z treści i dostrojone) na 7 instancjach. Losowy, EA i SA mają ten sam limit: dokładnie 10 000 ocen funkcji celu (FFE), liczonych licznikiem w funkcji oceny. Zapisuje:
    - `results/wyniki.csv`: best/worst/avg/std dla każdej metody i instancji,
-   - `results/history/<instancja>_runXX.csv`: przebieg EA (`generation;best;avg;worst`),
-   - `results/history_sa/<instancja>_runXX.csv`: przebieg SA (`iteration;best;current;temperature`).
+   - `results/history/<instancja>_runXX.csv`: przebieg EA (`generation;evaluations;best;avg;worst`),
+   - `results/history_sa/<instancja>_runXX.csv`: przebieg SA (`iteration;evaluations;best;current;temperature`), `evaluations` = zużyte oceny (FFE).
 2. Wykresy i tabela:
    ```
    pip install -r scripts/requirements.txt
-   python scripts/plot_generations.py   # -> results/plots/ea_*.png, results/plots/sa_*.png
+   python scripts/plot_generations.py   # -> results/plots/ea_*.png, sa_*.png, ea_vs_sa_*.png (oś x = FFE)
    python scripts/make_table.py         # -> results/tabela.md, results/tabela.csv
    ```
 
@@ -45,6 +45,7 @@ python scripts/run_experiments.py            # lista eksperymentów
 python scripts/run_experiments.py ea_pm_swap # jeden
 python scripts/run_experiments.py ea_tour --on easy1 medium1 hard1 extra   # na wybranych instancjach
 python scripts/run_experiments_parallel.py --wszystko   # caly etap 1 rownolegle
+python scripts/run_experiments_parallel.py ea_pop ea_pop_30k ea_pop_100k --on easy1 medium1 hard1 extra   # pop_size przy 10k, 30k i 100k FFE
 ```
 
 ## Założenia

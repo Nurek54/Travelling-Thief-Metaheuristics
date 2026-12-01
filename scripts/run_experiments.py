@@ -40,10 +40,16 @@ RUNS = 10
 EA_TUNED = {"greedy-init": 1.0}
 SA_TUNED = {"greedy-start": 1}
 
+# rozmiary populacji do badania pop_size przy roznych limitach ocen
+POP_VALUES = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000]
+
 # nazwa: (metoda, parametr, wartosci, stale parametry)
 EXPERIMENTS = {
     # etap 1: EA
-    "ea_pop":          ("ea", "pop", [10, 20, 50, 100, 200, 500, 1000], {}),
+    "ea_pop":          ("ea", "pop", POP_VALUES, {}),
+    # pop_size przy wiekszym limicie ocen (10k to ea_pop)
+    "ea_pop_30k":      ("ea", "pop", POP_VALUES, {"max-evals": 30000}),
+    "ea_pop_100k":     ("ea", "pop", POP_VALUES, {"max-evals": 100000}),
     "ea_px":           ("ea", "px", [0.0, 0.2, 0.4, 0.6, 0.7, 0.8, 0.9, 1.0], {}),
     "ea_pm_inversion": ("ea", "pm", [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0], {"mut": "inversion"}),
     "ea_pm_swap":      ("ea", "pm", [0.0, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05], {"mut": "swap"}),

@@ -30,6 +30,8 @@ INSTANCES = {
 
 TITLES = {
     "ea_pop": ("EA: rozmiar populacji przy limicie 10 000 ocen", "pop_size"),
+    "ea_pop_30k": ("EA: rozmiar populacji przy limicie 30 000 ocen", "pop_size"),
+    "ea_pop_100k": ("EA: rozmiar populacji przy limicie 100 000 ocen", "pop_size"),
     "ea_pm_inversion": ("EA: prawdopodobieństwo mutacji (inwersja, na osobnika)", "Pm"),
     "ea_pm_swap": ("EA: prawdopodobieństwo mutacji (swap, na gen)", "Pm"),
     "ea_px": ("EA: prawdopodobieństwo krzyżowania", "Px"),
@@ -161,9 +163,9 @@ def style_axes(ax):
     ax.tick_params(colors=COLOR_MUTED)
 
 
-def save(fig, filename):
+def save(fig, filename, rect=None):
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
+    fig.tight_layout(rect=rect)
     fig.savefig(PLOTS_DIR / filename)
     plt.close(fig)
     print(f"Zapisano {(PLOTS_DIR / filename).relative_to(ROOT)}")
@@ -233,6 +235,63 @@ def plot_combined(name, per_instance):
     ax.legend(frameon=False, labelcolor=COLOR_TEXT, loc="best")
 
     save(fig, f"{name}__wszystkie.png")
+
+
+# badanie pop_size przy roznych limitach ocen: nazwa eksperymentu -> limit
+POP_BUDGETS = {"ea_pop": 10000, "ea_pop_30k": 30000, "ea_pop_100k": 100000}
+BUDGET_COLORS = {10000: "#2a78d6", 30000: "#eb6834", 100000: "#1baf7a"}
+
+
+def draw_pop_budget(ax, experiments, instance):
+    for name, budget in POP_BUDGETS.items():
+        data = experiments.get(name, {}).get(instance)
+        if data is None:
+            continue
+        pop = data["label"].astype(float).to_numpy()
+        avg = data["avg"].to_numpy()
+        std = data["std"].to_numpy()
+        color = BUDGET_COLORS[budget]
+        ax.fill_between(pop, avg - std, avg + std, color=color, alpha=0.15, linewidth=0)
+        ax.plot(pop, avg, color=color, marker="o", markersize=5, linewidth=2, label=f"{thousands(budget)} FFE")
+        best = int(avg.argmax())
+        ax.plot(pop[best], avg[best], marker="o", markersize=11, markerfacecolor="none",
+                markeredgecolor=COLOR_TEXT, markeredgewidth=1.3)
+    ax.set_xscale("log")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}"))
+    ax.yaxis.set_major_formatter(FuncFormatter(thousands))
+    style_axes(ax)
+
+
+def plot_pop_budget(experiments):
+    """pop_size przy limicie 10k, 30k i 100k ocen na jednym wykresie dla kazdej instancji"""
+    available = [name for name in POP_BUDGETS if name in experiments]
+    if len(available) < 2:
+        return
+    instances = sorted_instances(set.intersection(*(set(experiments[name]) for name in available)))
+
+    for instance in instances:
+        fig, ax = plt.subplots(figsize=(7, 4), dpi=150)
+        draw_pop_budget(ax, experiments, instance)
+        ax.set_xlabel("pop_size (skala log.)", color=COLOR_MUTED)
+        ax.set_ylabel("średnie G (± std, 10 uruchomień)", color=COLOR_MUTED)
+        ax.set_title(f"EA: rozmiar populacji a limit ocen\ninstancja {instance}",
+                     color=COLOR_TEXT, fontsize=10, loc="left")
+        ax.legend(frameon=False, labelcolor=COLOR_TEXT, loc="best")
+        save(fig, f"ea_pop_budzet__{instance}.png")
+
+    columns = 2
+    rows = (len(instances) + columns - 1) // columns
+    fig, axes = plt.subplots(rows, columns, figsize=(10, 3.2 * rows), dpi=150, squeeze=False)
+    for ax, instance in zip(axes.flat, instances):
+        draw_pop_budget(ax, experiments, instance)
+        ax.set_title(instance, color=COLOR_TEXT, fontsize=10, loc="left")
+        ax.set_xlabel("pop_size", color=COLOR_MUTED)
+        ax.set_ylabel("średnie G", color=COLOR_MUTED)
+    for ax in list(axes.flat)[len(instances):]:
+        ax.axis("off")
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, labelcolor=COLOR_TEXT)
+    save(fig, "ea_pop_budzet__wszystkie.png", rect=(0, 0, 1, 0.95))
 
 
 def variant_name(name, label):
@@ -438,6 +497,7 @@ def main():
             plot_combined(name, per_instance)
 
     plot_two_variants_combined(two_variant_experiments, greedy_best)
+    plot_pop_budget(experiments)
     make_tables(experiments)
 
 

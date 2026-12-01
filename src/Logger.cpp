@@ -17,9 +17,10 @@ void saveHistoryCsv(const std::string& path, const std::vector<GenerationStats>&
     }
 
     file << std::fixed << std::setprecision(2);
-    file << "generation;best;avg;worst\n";
+    file << "generation;evaluations;best;avg;worst\n";
     for (const GenerationStats& stats : history) {
         file << stats.generation << ';'
+             << stats.evaluations << ';'
              << stats.best << ';'
              << stats.avg << ';'
              << stats.worst << '\n';
@@ -38,9 +39,10 @@ void saveSAHistoryCsv(const std::string& path, const std::vector<SAStats>& histo
     }
 
     file << std::fixed << std::setprecision(4);
-    file << "iteration;best;current;temperature\n";
+    file << "iteration;evaluations;best;current;temperature\n";
     for (const SAStats& stats : history) {
         file << stats.iteration << ';'
+             << stats.evaluations << ';'
              << stats.best << ';'
              << stats.current << ';'
              << stats.temperature << '\n';

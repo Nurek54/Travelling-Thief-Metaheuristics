@@ -76,7 +76,8 @@ SAResult runSimulatedAnnealing(const Problem& problem, const Distance& distance,
     }
     result.startTemperature = temperature;
     result.best = current;
-    result.history.push_back({0, result.best.fitness, current.fitness, temperature});
+    result.history.push_back({0, evaluator.getCount() - evaluationsAtStart, result.best.fitness, current.fitness,
+                              temperature});
 
     for (int iteration = 1; config.iterations <= 0 || iteration <= config.iterations; iteration++) {
         if (config.maxEvaluations > 0 && evaluator.getCount() - evaluationsAtStart >= config.maxEvaluations) {
@@ -107,7 +108,8 @@ SAResult runSimulatedAnnealing(const Problem& problem, const Distance& distance,
         temperature = temperature * config.coolingRate;
 
         if (iteration % config.logEvery == 0) {
-            result.history.push_back({iteration, result.best.fitness, current.fitness, temperature});
+            result.history.push_back({iteration, evaluator.getCount() - evaluationsAtStart, result.best.fitness,
+                                      current.fitness, temperature});
         }
     }
 

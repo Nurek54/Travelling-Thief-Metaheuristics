@@ -11,6 +11,7 @@
 
 struct SAStats {
     int iteration = 0;
+    long long evaluations = 0; // ile ocen zuzyto do tej iteracji (z ocenami na auto T0)
     double best = 0.0;
     double current = 0.0;
     double temperature = 0.0;

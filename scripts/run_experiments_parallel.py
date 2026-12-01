@@ -5,6 +5,7 @@ python scripts/run_experiments_parallel.py --wszystko            etap 1 do spraw
 python scripts/run_experiments_parallel.py all --on extra
 python scripts/run_experiments_parallel.py ea_kombinacje sa_kombinacje --on easy1 medium1 hard1 extra   etap 2
 python scripts/run_experiments_parallel.py --wszystko --jobs 8   ile procesow naraz
+python scripts/run_experiments_parallel.py ea_pop ea_pop_30k ea_pop_100k --on easy1 medium1 hard1 extra   pop_size a limit ocen
 """
 
 import os
@@ -19,7 +20,7 @@ from run_experiments import (EXPERIMENTS, INSTANCES, DEFAULT_INSTANCE, RUNS, TUN
 
 # wszystkie badania do sprawka
 FULL_PLAN = [
-    (["ea_pop", "ea_px", "ea_pm_inversion", "ea_pm_swap", "ea_tour", "ea_elite", "ea_greedy_init",
+    (["ea_pop", "ea_pop_30k", "ea_pop_100k", "ea_px", "ea_pm_inversion", "ea_pm_swap", "ea_tour", "ea_elite", "ea_greedy_init",
       "ea_sel", "ea_cross", "ea_packing",
       "sa_cooling", "sa_accept", "sa_move", "sa_greedy_start", "sa_t0"],
      ["easy1", "medium1", "hard1", "extra"]),

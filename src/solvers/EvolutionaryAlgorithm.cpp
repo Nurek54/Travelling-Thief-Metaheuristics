@@ -30,9 +30,11 @@ static void mutate(Individual& individual, const EAConfig& config, Rng& rng) {
     }
 }
 
-static GenerationStats computeGenerationStats(const std::vector<Individual>& population, int generation) {
+static GenerationStats computeGenerationStats(const std::vector<Individual>& population, int generation,
+                                              long long evaluations) {
     GenerationStats stats;
     stats.generation = generation;
+    stats.evaluations = evaluations;
     stats.best = population[0].fitness;
     stats.worst = population[0].fitness;
     double sum = 0.0;
@@ -89,7 +91,7 @@ EAResult runEvolutionaryAlgorithm(const Problem& problem, const Distance& distan
             result.best = individual;
         }
     }
-    result.history.push_back(computeGenerationStats(population, 0));
+    result.history.push_back(computeGenerationStats(population, 0, evaluator.getCount() - evaluationsAtStart));
 
     bool stop = false;
     for (int generation = 1; config.generations <= 0 || generation <= config.generations; generation++) {
@@ -143,7 +145,7 @@ EAResult runEvolutionaryAlgorithm(const Problem& problem, const Distance& distan
         }
 
         population = newPopulation;
-        result.history.push_back(computeGenerationStats(population, generation));
+        result.history.push_back(computeGenerationStats(population, generation, evaluator.getCount() - evaluationsAtStart));
     }
 
     return result;
