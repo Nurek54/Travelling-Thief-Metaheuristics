@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+10;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=10 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;411969.23;397966.97;405961.21;3771.30;30000;764.52
+20;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=20 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;413697.47;404248.25;408583.54;2704.61;30000;778.91
+50;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=50 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;416195.81;404126.14;411880.89;3749.70;30000;897.24
+100;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=100 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;420381.33;406859.53;415727.51;3715.44;30000;1132.14
+200;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=200 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;422745.85;416769.33;418655.38;2138.01;30000;1387.76
+500;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=500 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;422475.37;415082.34;418325.13;2273.24;30000;1767.93
+1000;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=1000 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;411389.16;406069.30;408984.15;1738.18;30000;1840.30
+2000;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=2000 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;399191.92;394772.64;396362.67;1317.95;30000;1844.48
+5000;ea;hard/a280_n1395_uncorr-similar-weights_05.ttp;pop=5000 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;385820.25;383473.06;384589.80;599.01;30000;1878.96

@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+10;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=10 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;146839.29;134963.66;141691.63;3935.49;100000;1175.31
+20;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=20 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;149948.34;139652.03;144160.97;2834.64;100000;1281.47
+50;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=50 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;151686.20;140030.79;146129.50;3204.65;100000;1295.39
+100;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=100 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;155775.49;137883.13;148062.59;5688.31;100000;1370.94
+200;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=200 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;148311.74;135077.10;143154.16;3436.18;100000;1549.96
+500;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=500 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;139360.82;123802.69;132407.90;4679.71;100000;2117.74
+1000;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=1000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;117113.49;92763.97;104012.81;6764.95;100000;2691.76
+2000;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=2000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66564.56;47567.25;57238.78;5802.71;100000;3024.92
+5000;ea;medium/kroA150_n745_uncorr-similar-weights_05.ttp;pop=5000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;-8086.41;-50368.25;-29994.36;13003.77;100000;3028.99

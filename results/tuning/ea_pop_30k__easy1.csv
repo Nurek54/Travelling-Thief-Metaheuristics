@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+10;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=10 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;65448.72;61333.42;63319.82;1406.06;30000;107.17
+20;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=20 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;65942.29;60708.63;63249.06;1634.62;30000;96.31
+50;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=50 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66128.69;60168.60;63313.00;1949.90;30000;111.50
+100;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;65636.74;63121.76;64123.48;761.94;30000;116.17
+200;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=200 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66272.21;61634.70;63812.40;1291.80;30000;140.73
+500;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=500 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;64545.78;62231.56;63283.32;840.45;30000;189.63
+1000;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=1000 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;63874.47;61094.23;62423.18;823.97;30000;275.19
+2000;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=2000 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;56316.24;54548.85;55229.18;578.07;30000;287.31
+5000;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=5000 maxEval=30000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;48343.75;45087.32;46835.71;927.09;30000;280.04

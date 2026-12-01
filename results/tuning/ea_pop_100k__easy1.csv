@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+10;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=10 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66546.47;61333.42;63941.08;1606.52;100000;348.11
+20;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=20 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66216.10;61597.83;64137.90;1680.04;100000;332.89
+50;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=50 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66401.60;60632.37;63906.63;2133.06;100000;351.02
+100;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=100 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66577.87;63325.59;65040.76;986.63;100000;341.19
+200;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=200 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;66519.63;62484.49;64728.34;1191.40;100000;367.77
+500;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=500 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;67163.04;63494.24;65101.11;1094.81;100000;407.24
+1000;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=1000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;67263.51;64331.81;66271.26;814.91;100000;547.05
+2000;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=2000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;67586.26;65666.79;66566.37;628.16;100000;750.56
+5000;ea;easy/berlin52_n255_uncorr-similar-weights_05.ttp;pop=5000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;62022.59;57561.39;59481.08;1296.90;100000;880.08

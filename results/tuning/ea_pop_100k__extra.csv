@@ -1,0 +1,10 @@
+label;method;instance;config;runs;best;worst;avg;std;evaluations;time_ms
+10;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=10 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;101840.66;89174.15;95362.71;3404.32;100000;667.66
+20;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=20 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;103635.45;91291.04;96620.71;3731.34;100000;697.40
+50;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=50 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;103320.50;93258.98;98081.21;3241.33;100000;705.28
+100;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=100 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;99932.18;91398.48;95880.61;2783.54;100000;765.10
+200;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=200 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;102817.92;92770.83;98312.95;3462.97;100000;815.99
+500;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=500 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;100887.01;87402.99;94406.92;3877.23;100000;1135.09
+1000;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=1000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;91754.27;73643.80;82243.45;5092.87;100000;1516.86
+2000;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=2000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;63225.83;52163.49;57935.57;3589.56;100000;1776.37
+5000;ea;extra/kroA100_n495_uncorr-similar-weights_05.ttp;pop=5000 maxEval=100000 Px=0.7 Pm=0.1 sel=tournament Tour=5 elite=1 cross=OX mut=inversion greedyInit=0 packing=simple;10;8601.01;-2705.69;2742.47;3922.82;100000;1845.44
