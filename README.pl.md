@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/Python-wykresy%20i%20tabele-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/problem-TTP1-A78BFA?style=flat-square" alt="TTP1" />
   <img src="https://img.shields.io/badge/bud%C5%BCet-10%20000%20FFE-F59E0B?style=flat-square" alt="10 000 FFE" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-22C55E?style=flat-square" alt="Licencja MIT" /></a>
 </p>
 
 <p align="center">
@@ -40,7 +41,7 @@ $$G = \text{zysk ze skradzionych przedmiotów} - \text{czas podróży}$$
 
 Metaheurystyki szukają **kolejności miast**. Plan przedmiotów dla każdej trasy wyznacza ta sama heurystyka pakowania, więc wszystkie metody są porównywane na równych zasadach.
 
-To **Projekt 0** z kursu *Algorytmy optymalizacji inspirowane naturą* (AOIN) na Politechnice Wrocławskiej.
+To **Projekt 0** z kursu *Algorytmy optymalizacji inspirowane naturą* (AOIN) na Politechnice Wrocławskiej. Pełne sprawozdanie jest w [`docs/AOIN_Projekt_0_Grzegorz_Sienkiewicz_272868.pdf`](docs/AOIN_Projekt_0_Grzegorz_Sienkiewicz_272868.pdf).
 
 ## W skrócie
 
@@ -229,6 +230,10 @@ travelling_thief_metaheuristics/
 - **Najważniejsza jest inicjalizacja.** Trasy zachłanne w populacji startowej dają największy zysk. Nawet przy 100 000 FFE EA ze startu losowego nie przebija trasy zachłannej na medium1, hard1 i extra, a dostrojony EA robi to przy 10 000.
 - **Przy stałym budżecie FFE rozmiar populacji to liczba pokoleń.** Duża populacja dostaje za mało pokoleń, więc najlepszy `pop_size` rośnie razem z budżetem.
 - **EA i SA kończą blisko siebie,** ale EA poprawia wynik dłużej, a SA większość postępu robi w pierwszych 2 000 FFE.
+
+## Licencja
+
+Projekt na [licencji MIT](LICENSE).
 
 ---
 

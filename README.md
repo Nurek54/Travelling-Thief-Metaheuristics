@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/Python-plots%20%26%20tables-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/problem-TTP1-A78BFA?style=flat-square" alt="TTP1" />
   <img src="https://img.shields.io/badge/budget-10%20000%20FFE-F59E0B?style=flat-square" alt="10 000 FFE" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
@@ -40,7 +41,7 @@ $$G = \text{total profit of stolen items} - \text{total travel time}$$
 
 The metaheuristics search for the **order of cities**. The item plan for every route is built by the same packing heuristic, so all methods are compared on equal terms.
 
-This is **Project 0** of the course *Nature-Inspired Optimisation Algorithms* (AOIN) at Wrocław University of Science and Technology.
+This is **Project 0** of the course *Nature-Inspired Optimisation Algorithms* (AOIN) at Wrocław University of Science and Technology. The full report (in Polish) is in [`docs/AOIN_Projekt_0_Grzegorz_Sienkiewicz_272868.pdf`](docs/AOIN_Projekt_0_Grzegorz_Sienkiewicz_272868.pdf).
 
 ## Highlights
 
@@ -229,6 +230,10 @@ travelling_thief_metaheuristics/
 - **Initialisation matters most.** Greedy seeding gives the biggest gain. Even with 100 000 FFE, an EA started from random routes does not beat the greedy tour on medium1, hard1 and extra, while the tuned EA does it with 10 000.
 - **With a fixed FFE budget, population size means number of generations.** Large populations get too few generations, so the best `pop_size` grows with the budget.
 - **EA and SA end up close,** but EA keeps improving for longer, while SA gains most of its progress in the first 2 000 FFE.
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ---
 
